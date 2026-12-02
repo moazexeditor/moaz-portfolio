@@ -1,0 +1,8 @@
+# Local-only files (not needed on the website)
+.claude
+Open Portfolio.bat
+README.md
+assets/profile.png
+assets/صورتي الشخصيه.png
+assets/icons/*.png
+assets/videos/.gitkeep
