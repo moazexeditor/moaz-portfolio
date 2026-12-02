@@ -2,6 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const workKey = (w) => w.id || w.drive;                                   // YouTube id or Google Drive file id
+const workThumb = (w) => w.cover || (w.drive ? `https://drive.google.com/thumbnail?id=${w.drive}&sz=w800` : thumb(w.id));
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -77,10 +79,10 @@ function buildGrid(fromFilter) {
   const list = currentCat === "all" ? WORKS : WORKS.filter((w) => w.cat === currentCat);
   $("#grid").innerHTML = list.map((w, i) => `
     <div class="wslot">
-      <div class="wcard" style="--d:-${(i * 0.83 % 5).toFixed(2)}s" data-id="${w.id}" data-wide="${w.wide ? 1 : 0}" role="button" tabindex="0" aria-label="${w.title}">
+      <div class="wcard" style="--d:-${(i * 0.83 % 5).toFixed(2)}s" data-id="${workKey(w)}" data-wide="${w.wide ? 1 : 0}" role="button" tabindex="0" aria-label="${w.title}">
         <div class="tcard"><div class="tcard-inner">
           <div class="face front"><div class="wc-win">
-            <img src="${thumb(w.id)}" alt="" loading="lazy" />
+            <img src="${workThumb(w)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
             <span class="wc-play"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="wc-info"><b>${w.title}</b><small>${catName(w.cat)}</small></span>
           </div></div>
@@ -201,13 +203,17 @@ $("#grid").addEventListener("pointerout", (e) => {
 const modal = $("#modal");
 function openVideo(card) {
   const id = card.dataset.id, wide = card.dataset.wide === "1";
-  const work = WORKS.find((w) => w.id === id) || {};
+  const work = WORKS.find((w) => workKey(w) === id) || {};
   const box = $("#modalBox");
   box.className = "modal-box" + (wide ? " wide" : "");
 
   if (work.file) {
     // local video file (assets/videos/...) — plays everywhere, even when index.html is opened directly
     box.innerHTML = `<video src="${work.file}" controls autoplay playsinline></video>`;
+  } else if (work.drive) {
+    // Google Drive video (file must be shared as "Anyone with the link")
+    box.innerHTML = `<iframe src="https://drive.google.com/file/d/${work.drive}/preview" title="Video"
+      allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
   } else if (/^https?:$/.test(location.protocol)) {
     const params = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin });
     box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?${params}" title="YouTube video"

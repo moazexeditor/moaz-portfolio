@@ -44,8 +44,11 @@ const CATEGORIES = [
 
 /* Works — id = YouTube video id (after /shorts/ or v=)
    wide: true => 16:9 video
-   file: "assets/videos/name.mp4" => (optional) play your own mp4 instead of YouTube */
+   file: "assets/videos/name.mp4" => (optional) play your own mp4 instead of YouTube
+   drive: "GOOGLE_DRIVE_FILE_ID" (instead of id) => Google Drive video, shared as "Anyone with the link"
+   cover: "assets/covers/x.jpg" => (optional) custom card image */
 const WORKS = [
+  { drive: "1GXDPdZraN9qkVgs_0JaUoZxC72nCow08", cat: "products", title: "Al-Amin Store" },
   { id: "sMLEyQ3hRQk", cat: "products",  title: "Bagly Vibes" },
   { id: "Kib6Ua19zAg", cat: "products",  title: "Bayna Modest Wear" },
   { id: "3wP2qIMr5yM", cat: "food",      title: "Waffle — TV Commercial", wide: true },
