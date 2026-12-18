@@ -317,6 +317,23 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .cursor.is-down .cursor-dot { scale: .6; }
 .cursor.is-drag.is-down .cursor-ring { --s: 54px; }
 
+/* ============ Featured — big flipping card ============ */
+.feature { position: relative; z-index: 6; margin: 34px 0 10px; }
+.f-eyebrow { text-align: center; margin-bottom: 26px; }
+.fslot { position: relative; width: min(380px, 76vw); aspect-ratio: 9 / 16; margin: 0 auto; }
+.fslot.wide { width: min(900px, 92vw); aspect-ratio: 16 / 9; }
+.fcard { transform-origin: 50% 50%; }
+.fcard .tcard-inner { box-shadow: 0 50px 90px -30px rgba(0,0,0,.85), 0 0 80px -20px var(--glow); }
+.fcard .front { padding: 6px; }
+.fcard.dealt .tcard { animation: ffloat 5s ease-in-out infinite; }
+.fcard.dealt:hover .tcard { animation: none; }
+@keyframes ffloat { 50% { translate: 0 -10px; } }
+.f-play { top: 50%; left: 50%; width: 74px; height: 74px; translate: -50% -50%; background: rgba(224,133,43,.85); border-color: #f2b35a; box-shadow: 0 0 0 10px rgba(224,133,43,.18); }
+.fcard:hover .f-play { transform: scale(1.08); }
+.f-info { inset: auto 20px 20px 20px; }
+.f-info b { font-size: clamp(22px, 2.4vw, 30px); }
+.f-info small { font-size: 13px; letter-spacing: 1px; }
+
 /* ============ Responsive ============ */
 @media (max-width: 860px) {
   .about, .cv-grid { grid-template-columns: 1fr; gap: 70px; }

@@ -86,6 +86,24 @@
   <!-- ================= WORK (deal the cards) ================= -->
   <section class="section work" id="work">
     <h2 class="h-title center reveal">Recent Projects</h2>
+
+    <!-- Featured: one big card that flips face up as you scroll, before the deck -->
+    <div class="feature" id="feature" hidden>
+      <p class="eyebrow center f-eyebrow" id="fTag"></p>
+      <div class="fslot" id="fslot">
+        <div class="wcard fcard" id="fcard" role="button" tabindex="0">
+          <div class="tcard"><div class="tcard-inner">
+            <div class="face front"><div class="wc-win">
+              <img id="fImg" alt="" referrerpolicy="no-referrer" />
+              <span class="wc-play f-play"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="wc-info f-info"><b id="fTitle"></b><small id="fSub"></small></span>
+            </div></div>
+            <div class="face back"><span class="mono">MG</span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="filters" id="filters"></div>
     <div class="deal">
       <div class="deck-anchor" id="deckAnchor"></div>

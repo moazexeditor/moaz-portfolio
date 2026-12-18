@@ -47,6 +47,16 @@ const CATEGORIES = [
    file: "assets/videos/name.mp4" => (optional) play your own mp4 instead of YouTube
    drive: "GOOGLE_DRIVE_FILE_ID" (instead of id) => Google Drive video, shared as "Anyone with the link"
    cover: "assets/covers/x.jpg" => (optional) custom card image */
+/* Featured — the big card that flips over before the deck (remove this block to hide it)
+   drive: Google Drive file id (shared as "Anyone with the link"), or id: YouTube id
+   wide: true => 16:9 video */
+const FEATURED = {
+  drive: "18wokXU_VPNrMu4JDggkLsXfi8JXfqzC1",
+  title: "Featured Project",
+  sub: "Latest AI Commercial",
+  tag: "✦ Latest Release ✦"
+};
+
 const WORKS = [
   { drive: "1GXDPdZraN9qkVgs_0JaUoZxC72nCow08", cat: "products", title: "Al-Amin Store" },
   { id: "sMLEyQ3hRQk", cat: "products",  title: "Bagly Vibes" },

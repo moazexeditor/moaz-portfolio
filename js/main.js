@@ -203,7 +203,7 @@ $("#grid").addEventListener("pointerout", (e) => {
 const modal = $("#modal");
 function openVideo(card) {
   const id = card.dataset.id, wide = card.dataset.wide === "1";
-  const work = WORKS.find((w) => workKey(w) === id) || {};
+  const work = [typeof FEATURED !== "undefined" ? FEATURED : null, ...WORKS].find((w) => w && workKey(w) === id) || {};
   const box = $("#modalBox");
   box.className = "modal-box" + (wide ? " wide" : "");
 
@@ -249,7 +249,67 @@ addEventListener("scroll", () => {
   fab.classList.toggle("show", scrollY > innerHeight * 0.7);
 }, { passive: true });
 
+/* =========================================================
+   FEATURED — one big card: comes up face down, grows and flips
+   face up as you scroll; stays face up once revealed
+   ========================================================= */
+function initFeature() {
+  if (typeof FEATURED === "undefined" || !FEATURED) return;
+  const f = FEATURED, fc = $("#fcard"), slot = $("#fslot"), inner = $(".tcard-inner", fc);
+  $("#feature").hidden = false;
+  slot.classList.toggle("wide", !!f.wide);
+  fc.dataset.id = workKey(f);
+  fc.dataset.wide = f.wide ? 1 : 0;
+  fc.setAttribute("aria-label", f.title);
+  $("#fImg").src = workThumb(f);
+  $("#fTitle").textContent = f.title || "";
+  $("#fSub").textContent = f.sub || "";
+  $("#fTag").textContent = f.tag || "";
+
+  const reveal = (up) => {
+    fc.classList.toggle("dealt", up);
+    if (up) fc.dataset.cursor = "play"; else delete fc.dataset.cursor;
+  };
+  if (!hasGsap || reduced) { reveal(true); return; }
+
+  gsap.set(inner, { rotateY: 180 });
+  const tl = gsap.timeline({ paused: true })
+    .fromTo(fc, { scale: 0.5, rotate: -12, y: 90 }, { scale: 1, rotate: 0, y: 0, ease: "power2.out", duration: 1 }, 0)
+    .to(inner, { rotateY: 0, ease: "power2.inOut", duration: 0.55 }, 0.4);
+  let goal = 0, p = 0, last = performance.now();
+  ScrollTrigger.create({
+    trigger: slot, start: "top 92%", end: "center 55%",
+    onUpdate: (s) => (goal = Math.max(goal, s.progress)),
+    onRefresh: (s) => (goal = Math.max(goal, s.progress))
+  });
+  gsap.ticker.add(() => {
+    const now = performance.now(), dt = Math.min(0.25, (now - last) / 1000);
+    last = now;
+    if (p === goal) return;
+    // time-based easing: same speed on any frame rate
+    p += Math.max((goal - p) * (1 - Math.exp(-dt * 5.5)), dt * 0.35);
+    if (p > goal - 0.002) p = goal;
+    tl.progress(p);
+    if ((p >= 0.98) !== fc.classList.contains("dealt")) reveal(p >= 0.98);
+  });
+}
+const openFeature = () => $("#fcard").classList.contains("dealt") && openVideo($("#fcard"));
+$("#fcard").addEventListener("click", openFeature);
+$("#fcard").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFeature(); } });
+$("#fcard").addEventListener("pointermove", (e) => {
+  const card = e.currentTarget;
+  if (!card.classList.contains("dealt") || e.pointerType !== "mouse") return;
+  const r = card.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+  const t = $(".tcard", card);
+  t.style.transform = `perspective(1200px) translateY(-8px) rotateX(${-py * 10}deg) rotateY(${px * 12}deg)`;
+  t.style.setProperty("--gx", `${(px + 0.5) * 100}%`);
+  t.style.setProperty("--gy", `${(py + 0.5) * 100}%`);
+});
+$("#fcard").addEventListener("pointerleave", (e) => ($(".tcard", e.currentTarget).style.transform = ""));
+
 /* ============ Start ============ */
+initFeature();
 renderFilters();
 buildGrid(false);
 
