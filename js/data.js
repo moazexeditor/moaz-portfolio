@@ -52,8 +52,9 @@ const CATEGORIES = [
    wide: true => 16:9 video */
 const FEATURED = {
   drive: "18wokXU_VPNrMu4JDggkLsXfi8JXfqzC1",
-  title: "Featured Project",
-  sub: "Latest AI Commercial",
+  title: "Press Enter",
+  sub: "AI Video Workflow",
+  wide: true,
   tag: "✦ Latest Release ✦"
 };
 
