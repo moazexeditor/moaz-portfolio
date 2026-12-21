@@ -53,6 +53,8 @@ const CATEGORIES = [
    wide: true => 16:9 video */
 const FEATURED = {
   drive: "18wokXU_VPNrMu4JDggkLsXfi8JXfqzC1",
+  file: "assets/videos/press-enter.mp4",     // plays by itself, muted, inside the card
+  cover: "assets/videos/press-enter.jpg",
   title: "Press Enter",
   sub: "AI Video Workflow",
   wide: true,

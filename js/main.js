@@ -266,6 +266,45 @@ function initFeature() {
   $("#fSub").textContent = f.sub || "";
   $("#fTag").textContent = f.tag || "";
 
+  // own video file: autoplay muted + loop inside the card, with a sound button
+  if (f.file) {
+    const win = $(".wc-win", fc);
+    const v = document.createElement("video");
+    Object.assign(v, { src: f.file, muted: true, loop: true, autoplay: true, playsInline: true, preload: "auto" });
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    if (f.cover) v.poster = f.cover;
+    v.className = "f-video";
+    $("#fImg").replaceWith(v);
+    fc.classList.add("has-video");
+    const play = () => v.play().catch(() => {});
+    play();
+
+    const btn = document.createElement("button");
+    btn.className = "f-sound";
+    btn.type = "button";
+    const ICON_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m23 9-6 6M17 9l6 6"/></svg>`;
+    const ICON_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`;
+    const sync = () => {
+      btn.innerHTML = v.muted ? ICON_OFF : ICON_ON;
+      btn.setAttribute("aria-label", v.muted ? "Unmute" : "Mute");
+      btn.classList.toggle("on", !v.muted);
+    };
+    sync();
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();               // the button only toggles sound, it doesn't open the player
+      v.muted = !v.muted;
+      play();
+      sync();
+    });
+    win.appendChild(btn);
+
+    // pause the card while the big player is open, resume after
+    new MutationObserver(() => {
+      if (modal.classList.contains("open")) v.pause(); else play();
+    }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+  }
+
   const reveal = (up) => {
     fc.classList.toggle("dealt", up);
     if (up) fc.dataset.cursor = "play"; else delete fc.dataset.cursor;
