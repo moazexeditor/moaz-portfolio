@@ -39,7 +39,8 @@ const CATEGORIES = [
   { key: "food",      name: "Food & Cafés" },
   { key: "furniture", name: "Furniture & Home" },
   { key: "services",  name: "Services & Events" },
-  { key: "apps",      name: "Apps & Business" }
+  { key: "apps",      name: "Apps & Business" },
+  { key: "films",     name: "AI Films" }
 ];
 
 /* Works — id = YouTube video id (after /shorts/ or v=)
@@ -59,6 +60,7 @@ const FEATURED = {
 };
 
 const WORKS = [
+  { drive: "1tSZfSoqktoQPLZ3x5Kdcyy9cpQ7WH4l4", cat: "films", title: "Adrenaline" },
   { drive: "1GXDPdZraN9qkVgs_0JaUoZxC72nCow08", cat: "products", title: "Al-Amin Store" },
   { id: "sMLEyQ3hRQk", cat: "products",  title: "Bagly Vibes" },
   { id: "Kib6Ua19zAg", cat: "products",  title: "Bayna Modest Wear" },
