@@ -1,0 +1,27 @@
+Photorealistic live-action short film, [DURATION] seconds. Video 1 is a rough 3D previsualisation of the whole film: follow its camera path, framing, cuts, timing, body positions and the timing of every transformation exactly. Take only motion, camera, timing and layout from Video 1. Every surface, face, hand, garment and light is real and photographed, as in the images.
+
+REALISM
+This is real footage of a real person, shot on a full-frame cinema camera with a fast wide lens in real locations. Skin shows pores, fine hairs and small blemishes. Fabric has real folds and seams. Light falls off naturally, with soft real shadows and fine sensor grain. The plain shapes and flat colours of Video 1 are placeholders for these real things.
+
+REFERENCES
+Image 1: full-body character sheet of [the man / the woman]. Image 2: close-ups of the face. Image 3: real photos of the outfit. Images 4 to [N]: the real room, [describe each angle]. Image [N+1]: [world 1]. Image [N+2]: [world 2]. Image [N+3]: [world 3].
+
+THE PERSON
+One and the same person as in Images 1, 2 and 3 in every frame: [face, eyes, skin, beard]. [Hair: colour, shape, height], and it keeps this full height and volume from the first frame to the last. [Outfit, with every logo and print]. Real human hands with five fingers. [How they move: tired, energetic, calm].
+
+CONSTANT OBJECTS
+[Chair, desk, laptop, bottle, headphones]. The person and these objects stay fixed in the same place and unchanged while the worlds change around them.
+
+TIMELINE
+0.0-[A] s: [First shot: place, action, camera].
+[A]-[B] s: [Next action].
+[B]-[C] s: On a beat of music the room breaks apart into large solid pieces that fly outward. The pieces of [world 1] fly in and lock together around the person.
+[C]-[D] s: [World 1] of Image [N+1] is complete: [materials, lights, movement]. The camera keeps orbiting.
+[Repeat for every world]
+[Y]-[Z] s: The room flies back in and locks together. The camera pushes in to a close-up of the face.
+
+LIGHT AND LOOK
+Room: [light]. World 1: [light]. World 2: [light]. World 3: [light]. The light of each world wraps around the face and clothes. Cinematic colour, natural film grain, realistic motion blur, steady gimbal movement.
+
+SOUND
+[Time]: [effect]. [Time]: [effect]. [Time]: [music]. Only sound effects and instrumental music; the person is silent.

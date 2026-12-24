@@ -347,6 +347,30 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .f-info small { font-size: 13px; letter-spacing: 1px; }
 
 /* ============ Responsive ============ */
+/* ============ Workspace — guide card ============ */
+@property --wipe { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.ws-lead { text-align: center; color: var(--muted); margin: 10px auto 44px; }
+.ws-card {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; max-width: 1120px; margin: 0 auto;
+  padding: 8px; border-radius: 18px; background: var(--gold); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+}
+.ws-shot { position: relative; overflow: hidden; border-radius: 11px; aspect-ratio: 16 / 9; background: #000; animation: wipe 9s ease-in-out infinite; }
+.ws-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ws-film { clip-path: inset(0 calc(100% - var(--wipe)) 0 0); }
+.ws-line { position: absolute; inset: 0 auto 0 var(--wipe); width: 3px; margin-left: -1.5px; background: var(--accent-2); }
+.ws-tag { position: absolute; bottom: 12px; padding: 1px 13px; border-radius: 100px; font-size: 12px; background: rgba(14,17,23,.82); }
+.ws-l { left: 12px; } .ws-r { right: 12px; }
+.ws-info { background: var(--card-navy); border-radius: 11px; padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.ws-info h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 2.7vw, 38px); line-height: 1.15; margin-bottom: 14px; }
+.ws-info p { color: var(--muted); font-size: 15px; }
+.ws-info .ws-ar { color: var(--accent-2); margin: 10px 0 22px; }
+.ws-card:hover .btn-accent { background: var(--accent-2); }
+@keyframes wipe { 0%, 12% { --wipe: 18%; } 50%, 62% { --wipe: 82%; } 100% { --wipe: 18%; } }
+@media (max-width: 860px) { .ws-card { grid-template-columns: 1fr; } .ws-info { padding: 26px 22px; } }
+@media (max-width: 480px) { .nav-links { gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .ws-shot { animation: none; } }
+@media print { .ws { display: none; } }
+
 @media (max-width: 860px) {
   .about, .cv-grid { grid-template-columns: 1fr; gap: 70px; }
   .section { padding: 100px 6vw; }
