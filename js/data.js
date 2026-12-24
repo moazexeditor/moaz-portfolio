@@ -48,18 +48,28 @@ const CATEGORIES = [
    file: "assets/videos/name.mp4" => (optional) play your own mp4 instead of YouTube
    drive: "GOOGLE_DRIVE_FILE_ID" (instead of id) => Google Drive video, shared as "Anyone with the link"
    cover: "assets/covers/x.jpg" => (optional) custom card image */
-/* Featured — the big card that flips over before the deck (remove this block to hide it)
+/* Featured — the big cards that flip over before the deck, from top to bottom
+   file: "assets/videos/x.mp4" => plays by itself, muted, inside the card
    drive: Google Drive file id (shared as "Anyone with the link"), or id: YouTube id
    wide: true => 16:9 video */
-const FEATURED = {
-  drive: "18wokXU_VPNrMu4JDggkLsXfi8JXfqzC1",
-  file: "assets/videos/press-enter.mp4",     // plays by itself, muted, inside the card
-  cover: "assets/videos/press-enter.jpg",
-  title: "Press Enter",
-  sub: "AI Video Workflow",
-  wide: true,
-  tag: "✦ Latest Release ✦"
-};
+const FEATURED = [
+  {
+    drive: "18wokXU_VPNrMu4JDggkLsXfi8JXfqzC1",
+    file: "assets/videos/press-enter.mp4",
+    cover: "assets/videos/press-enter.jpg",
+    title: "Press Enter",
+    sub: "AI Video Workflow",
+    wide: true,
+    tag: "✦ Latest Release ✦"
+  },
+  {
+    file: "assets/videos/reel.mp4",
+    cover: "assets/videos/reel.jpg",
+    title: "From Blender to Film",
+    sub: "3D to AI Workflow",
+    tag: "✦ Behind the Scenes ✦"
+  }
+];
 
 const WORKS = [
   { drive: "1tSZfSoqktoQPLZ3x5Kdcyy9cpQ7WH4l4", cat: "films", title: "Adrenaline" },

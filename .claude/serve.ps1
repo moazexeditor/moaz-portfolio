@@ -15,7 +15,19 @@ while ($l.IsListening) {
     $b = [IO.File]::ReadAllBytes($f)
     $ext = [IO.Path]::GetExtension($f).ToLower()
     $c.Response.ContentType = $(if ($types[$ext]) { $types[$ext] } else { "application/octet-stream" })
-    $c.Response.OutputStream.Write($b, 0, $b.Length)
+    # videos are sent in 1 MB pieces, so one playing video never blocks the other files
+    $from = 0; $len = $b.Length
+    if ($c.Request.Headers["Range"] -match 'bytes=(\d+)-(\d*)' -and [long]$Matches[1] -lt $b.Length) {
+      $from = [int]$Matches[1]
+      $to = [Math]::Min($from + 1MB, $b.Length) - 1
+      if ($Matches[2]) { $to = [Math]::Min($to, [long]$Matches[2]) }
+      $len = $to - $from + 1
+      $c.Response.StatusCode = 206
+      $c.Response.AddHeader("Content-Range", "bytes $from-$to/$($b.Length)")
+    }
+    $c.Response.AddHeader("Accept-Ranges", "bytes")
+    $c.Response.ContentLength64 = $len
+    try { $c.Response.OutputStream.Write($b, $from, $len) } catch {}
   } else { $c.Response.StatusCode = 404 }
-  $c.Response.Close()
+  try { $c.Response.Close() } catch {}
 }

@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-const workKey = (w) => w.id || w.drive;                                   // YouTube id or Google Drive file id
+const workKey = (w) => w.id || w.drive || w.file;                                   // YouTube id or Google Drive file id
 const workThumb = (w) => w.cover || (w.drive ? `https://drive.google.com/thumbnail?id=${w.drive}&sz=w800` : thumb(w.id));
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -203,7 +203,7 @@ $("#grid").addEventListener("pointerout", (e) => {
 const modal = $("#modal");
 function openVideo(card) {
   const id = card.dataset.id, wide = card.dataset.wide === "1";
-  const work = [typeof FEATURED !== "undefined" ? FEATURED : null, ...WORKS].find((w) => w && workKey(w) === id) || {};
+  const work = [...FEATURED, ...WORKS].find((w) => workKey(w) === id) || {};
   const box = $("#modalBox");
   box.className = "modal-box" + (wide ? " wide" : "");
 
@@ -250,35 +250,50 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 /* =========================================================
-   FEATURED — one big card: comes up face down, grows and flips
+   FEATURED — big cards: each comes up face down, grows and flips
    face up as you scroll; stays face up once revealed
    ========================================================= */
-function initFeature() {
-  if (typeof FEATURED === "undefined" || !FEATURED) return;
-  const f = FEATURED, fc = $("#fcard"), slot = $("#fslot"), inner = $(".tcard-inner", fc);
-  $("#feature").hidden = false;
-  slot.classList.toggle("wide", !!f.wide);
-  fc.dataset.id = workKey(f);
-  fc.dataset.wide = f.wide ? 1 : 0;
-  fc.setAttribute("aria-label", f.title);
-  $("#fImg").src = workThumb(f);
-  $("#fTitle").textContent = f.title || "";
-  $("#fSub").textContent = f.sub || "";
-  $("#fTag").textContent = f.tag || "";
+const featureVideos = [];   // only one card has its sound on at a time
+function initFeature(f, index) {
+  const root = document.createElement("div");
+  root.className = "feature";
+  root.innerHTML = `
+    <p class="eyebrow f-eyebrow">${f.tag || ""}</p>
+    <div class="fslot${f.wide ? " wide" : ""}">
+      <div class="wcard fcard" data-id="${workKey(f)}" data-wide="${f.wide ? 1 : 0}" role="button" tabindex="0" aria-label="${f.title}">
+        <div class="tcard"><div class="tcard-inner">
+          <div class="face front"><div class="wc-win">
+            <img class="f-img" src="${workThumb(f)}" alt="" referrerpolicy="no-referrer" />
+            <span class="wc-play f-play"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="wc-info f-info"><b>${f.title}</b><small>${f.sub || ""}</small></span>
+          </div></div>
+          <div class="face back"><span class="mono">MG</span></div>
+        </div></div>
+      </div>
+    </div>`;
+  $("#features").appendChild(root);
+  const fc = $(".fcard", root), slot = $(".fslot", root), inner = $(".tcard-inner", fc);
+  bindFeature(fc);
 
   // own video file: autoplay muted + loop inside the card, with a sound button
   if (f.file) {
     const win = $(".wc-win", fc);
     const v = document.createElement("video");
-    Object.assign(v, { src: f.file, muted: true, loop: true, autoplay: true, playsInline: true, preload: "auto" });
+    Object.assign(v, { src: f.file, muted: true, loop: true, playsInline: true, preload: index ? "none" : "auto" });
     v.setAttribute("muted", "");
     v.setAttribute("playsinline", "");
     if (f.cover) v.poster = f.cover;
     v.className = "f-video";
-    $("#fImg").replaceWith(v);
+    $(".f-img", fc).replaceWith(v);
     fc.classList.add("has-video");
-    const play = () => v.play().catch(() => {});
+    // the first card plays as soon as the page opens; the others load and play when you get near them
+    let active = index === 0;
+    const play = () => { if (active) v.play().catch(() => {}); };
     play();
+    if (index) new IntersectionObserver(([e]) => {
+      active = e.isIntersecting;
+      if (active && !modal.classList.contains("open")) play(); else v.pause();
+    }, { rootMargin: "300px 0px" }).observe(slot);
 
     const btn = document.createElement("button");
     btn.className = "f-sound";
@@ -291,9 +306,11 @@ function initFeature() {
       btn.classList.toggle("on", !v.muted);
     };
     sync();
+    featureVideos.push({ v, sync });
     btn.addEventListener("click", (e) => {
       e.stopPropagation();               // the button only toggles sound, it doesn't open the player
       v.muted = !v.muted;
+      if (!v.muted) featureVideos.forEach((o) => { if (o.v !== v) { o.v.muted = true; o.sync(); } });
       play();
       sync();
     });
@@ -332,23 +349,26 @@ function initFeature() {
     if ((p >= 0.98) !== fc.classList.contains("dealt")) reveal(p >= 0.98);
   });
 }
-const openFeature = () => $("#fcard").classList.contains("dealt") && openVideo($("#fcard"));
-$("#fcard").addEventListener("click", openFeature);
-$("#fcard").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFeature(); } });
-$("#fcard").addEventListener("pointermove", (e) => {
-  const card = e.currentTarget;
-  if (!card.classList.contains("dealt") || e.pointerType !== "mouse") return;
-  const r = card.getBoundingClientRect();
-  const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+function bindFeature(card) {
+  const open = () => card.classList.contains("dealt") && openVideo(card);
   const t = $(".tcard", card);
-  t.style.transform = `perspective(1200px) translateY(-8px) rotateX(${-py * 10}deg) rotateY(${px * 12}deg)`;
-  t.style.setProperty("--gx", `${(px + 0.5) * 100}%`);
-  t.style.setProperty("--gy", `${(py + 0.5) * 100}%`);
-});
-$("#fcard").addEventListener("pointerleave", (e) => ($(".tcard", e.currentTarget).style.transform = ""));
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (e) => {
+    if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); }
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (!card.classList.contains("dealt") || e.pointerType !== "mouse") return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    t.style.transform = `perspective(1200px) translateY(-8px) rotateX(${-py * 10}deg) rotateY(${px * 12}deg)`;
+    t.style.setProperty("--gx", `${(px + 0.5) * 100}%`);
+    t.style.setProperty("--gy", `${(py + 0.5) * 100}%`);
+  });
+  card.addEventListener("pointerleave", () => (t.style.transform = ""));
+}
 
 /* ============ Start ============ */
-initFeature();
+FEATURED.forEach(initFeature);
 renderFilters();
 buildGrid(false);
 

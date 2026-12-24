@@ -319,6 +319,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* ============ Featured — big flipping card ============ */
 .feature { position: relative; z-index: 6; margin: 34px 0 10px; }
+.feature + .feature { margin-top: 90px; }
 .f-eyebrow { text-align: center; margin-bottom: 26px; }
 .fslot { position: relative; width: min(380px, 76vw); aspect-ratio: 9 / 16; margin: 0 auto; }
 .fslot.wide { width: min(900px, 92vw); aspect-ratio: 16 / 9; }
@@ -341,7 +342,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 .f-sound:hover { transform: scale(1.08); }
 .f-sound.on { background: var(--accent); border-color: var(--accent); }
-.f-info { inset: auto 20px 20px 20px; }
+.f-info { inset: auto 76px 20px 20px; }
 .f-info b { font-size: clamp(22px, 2.4vw, 30px); }
 .f-info small { font-size: 13px; letter-spacing: 1px; }
 
@@ -356,7 +357,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .wc-info b { font-size: 15px; }
   .wc-play { width: 32px; height: 32px; }
-  .f-info { inset: auto 12px 10px 12px; }
+  .f-info { inset: auto 56px 10px 12px; }
   .f-info b { font-size: 17px; }
   .f-info small { display: none; }
   .f-sound { width: 38px; height: 38px; right: 10px; bottom: 10px; }
